@@ -663,7 +663,6 @@ const fv0=(r,k)=>!has(r[k])&&NPK[k]&&np(r,k)?dash(r,k):BRON.includes(k)?(bron(r[
 const fv=(r,k)=>fv0(r,k)+(has(r[k])&&ijsFilled(r).includes(k)?'<span class="src" title="Gegeven komt uit de eigen prospectlijst van IJS">uit IJS-lijst</span>':'');
 const kvs=(r,ks)=>`<dl class="kv">${ks.map(k=>{const l=Array.isArray(k)?k[1]:k,key=Array.isArray(k)?k[0]:k;return `<dt>${l}</dt><dd>${fv(r,key)}</dd>`}).join('')}</dl>`;
 const sec=(id,t,inner)=>`<details class="sec dsec" id="sec-${id}" data-s="${id}" ${isOpen(id)?'open':''}><summary><h5>${t}</h5></summary><div class="sin">${inner}</div></details>`;
-const BCC='g.zivanovic@mail.grokbot.com';
 const mailto=(sub,body)=>'mailto:'+BCC+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body).replace(/%0A/g,'%0D%0A');
 const nm=r=>String(r.Kantoor||'').replace(/\s*\|\s*/g,' / ');
 const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
