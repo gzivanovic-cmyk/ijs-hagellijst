@@ -3,7 +3,7 @@
 Gebruik: python3 normalize_view.py pagina1.txt pagina2.txt ...  (ruwe tool-output met {"results":[...]})"""
 import json, re, sys, os
 KEYS = ['Bron aanleiding','Bron aantal klanten','Bron software','Campagne code','Campagne onderwerp','Campagne tekst',
- 'Contactpersoon','Contactstatus','Dienstverlening','E-mail','Functie','Gebruikte variant','Geschat aantal klanten',
+ 'Contactpersoon','Contactstatus','Klantprofiel','Dienstverlening','E-mail','Functie','Gebruikte variant','Geschat aantal klanten',
  'Huidige software','Kantoor','Laatste signaal','LinkedIn','Mailstatus','Opmerking verificatie','Overstapaanleiding',
  'Plaats','Prioriteit','Provincie','Resultaat notitie','Rol','Status verificatie','Telefoon','Vervolgactie','Website',
  'createdTime','id','url',
@@ -20,6 +20,7 @@ def plain(v):
     # view-modus geeft Markdown terug: [tekst](url) -> tekst, \X -> X
     if not isinstance(v, str): return v
     if re.search(r'</?p>', v): v = re.sub(r'\s*</?p>\s*', ' ', v).strip()  # Notion-HTML-alinea's weg
+    v = re.sub(r'<mention[^>]*>(.*?)</mention>', r'\1', v, flags=re.S)  # Notion-mention -> alleen tekst
     v = BR.sub(' | ', v)  # <br>, <br/>, <br /> -> ' | ' (zelfde scheiding als de andere rijen)
     v = MDLINK.sub(lambda m: m.group(1), v)
     return re.sub(r'\\([\\`*_{}\[\]()#+\-.!|:<>~=$&])', r'\1', v)
