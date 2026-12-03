@@ -128,3 +128,15 @@ Past een kantoor niet op het profiel, dan komt het niet in de lijst (of wordt he
 ## 🚫 Uitsluitingen en de site
 - De Hagellijst-collectie heeft **geen relatie- of uitsluitingsveld** naar IJS Uitsluitingen. Uitsluiten gebeurt alleen bij het toevoegen: IJS Scout controleert IJS Uitsluitingen op domein en naam en voegt een match niet toe.
 - Gevolg: komt een kantoor pas later op IJS Uitsluitingen terwijl het al in de Hagellijst staat, dan blijft het op de site staan tot de rij in Notion wordt afgewezen of de site een uitsluitingscheck krijgt (bv. de sync die IJS Uitsluitingen op domein/naam vergelijkt en die kantoren verbergt).
+
+## ✉️ BCC- en wijzigingsmails van Achmed (wijzigingstype)
+Achmed geeft alles door via mail naar g.zivanovic@mail.grokbot.com (Notion is de bron; de site is read-only). Herken het type aan het onderwerp:
+- **Gewone BCC** (mail aan een kantoor): Mailstatus = Gemaild plus Datum gemaild. Doorgestuurd antwoord: Mailstatus = Reactie plus Datum laatste reactie, de kern in Resultaat notitie.
+- **Onderwerp `IJS wijziging: Prioriteit | <kantoor> | <oud> -> <nieuw>`**: zet Prioriteit in Notion op de nieuwe waarde en noteer dit (datum, oud -> nieuw, reden) in Resultaat notitie of in een Notion-comment.
+- **Onderwerp `IJS wijziging: Uit lijst | <kantoor>`**: zet Status verificatie = Afgewezen, met de reden (uit de mail) in Opmerking verificatie. De rij wordt **NOOIT verwijderd**.
+- In de mailtekst staan ook de Notion-pagina (URL en id), de oude/nieuwe waarde, de reden en de datum. Zoek de rij op die URL of id (de kantoornaam kan dubbel voorkomen, bijv. Kroezen & Sieders).
+- Na verwerking direct syncen. Afgewezen kantoren zijn op de site standaard verborgen (knop "Toon afgewezen").
+- Niemand benaderen; de site verstuurt zelf nooit iets (alleen mailto).
+
+## 🧾 Klantprofiel
+Notion-veld **Klantprofiel** (tekst): welke typen klanten het kantoor bedient, uit openbare bronnen met bron. Gevuld door IJS Scout (eerst de A-kantoren). Op de site een blok in het dossier; leeg = "Nog niet onderzocht".
