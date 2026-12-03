@@ -140,3 +140,12 @@ Achmed geeft alles door via mail naar g.zivanovic@mail.grokbot.com (Notion is de
 
 ## 🧾 Klantprofiel
 Notion-veld **Klantprofiel** (tekst): welke typen klanten het kantoor bedient, uit openbare bronnen met bron. Gevuld door IJS Scout (eerst de A-kantoren). Op de site een blok in het dossier; leeg = "Nog niet onderzocht".
+
+## ⚡ Site-knoppen via Cloudflare Worker (sinds 3-12-2026)
+De knoppen **Prioriteit wijzigen** en **Uit lijst halen** op de site slaan direct op via een Cloudflare Worker. De mailroute blijft als terugval ('Verstuur via mail' verschijnt als opslaan mislukt).
+- **Code:** `/workspace/ijs-site-knoppen-worker/` (eigen git-repo op de box, `src/index.js`, `wrangler.toml`). URL: `https://ijs-site-knoppen.ijs-site-goran.workers.dev/change` (POST).
+- **Wat de Worker mag:** alleen in database IJS Hagellijst (`a35522cf-5dd2-464e-a351-a5435872ceba`) óf Prioriteit zetten (A/B/C), óf Status verificatie = Afgewezen, plus een regel vooraan in Resultaat notitie (`[datum] Via site (Achmed): prioriteit B -> A. Reden: …` of `… uit lijst gehaald. Reden: …`). Nooit aanmaken, verwijderen of archiveren. Alleen aanroepen vanaf `https://gzivanovic-cmyk.github.io`; toegangscode verplicht; max 20 wijzigingen per 10 min per IP; 5 foute codes = 15 min blok.
+- **Toegangscode:** de site leidt die af van het sitewachtwoord (PBKDF2, salt `ijs-site-knoppen-v1`, 200000 iteraties). De Worker bewaart alleen de SHA-256 ervan (secret `ACCESS_HASH`). **Wijzigt het sitewachtwoord, dan moet `ACCESS_HASH` worden vernieuwd** (nieuwe code afleiden, hash opslaan, `wrangler secret put ACCESS_HASH`).
+- **Secrets (alleen pad):** `/home/box/ijs-worker-secrets/` (cloudflare_account_id, cloudflare_api_token, notion_ijs_token = integratie 'IJS Site-knoppen' met alleen lezen + bijwerken op deze database, routine_webhook_secret, access_code, access_hash). Nooit in git, site of logs.
+- **Na opslaan:** de Worker roept de webhook van de routine **'IJS Hagellijst snelle sync na sitewijziging'** aan (var `WEBHOOK_ENABLED=true`), die de site binnen enkele minuten synchroniseert. Tot die sync ziet Achmed zijn wijziging via een lokale overlay op het eigen apparaat.
+- **Testrij:** 'TEST Site-knoppen (niet gebruiken)' is gebruikt voor tests en daarna weggehaald. De site toont zo'n rij alleen met `?testrow=1`.
