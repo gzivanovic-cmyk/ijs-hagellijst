@@ -24,6 +24,11 @@ def plain(v):
     v = BR.sub(' | ', v)  # <br>, <br/>, <br /> -> ' | ' (zelfde scheiding als de andere rijen)
     v = MDLINK.sub(lambda m: m.group(1), v)
     return re.sub(r'\\([\\`*_{}\[\]()#+\-.!|:<>~=$&])', r'\1', v)
+# starter: tekstveld begint met STARTER (hoofdletterongevoelig) of bevat 'STARTER |'
+ST_START=re.compile(r'(?i)^\s*STARTER\b')
+ST_PIPE=re.compile(r'(?i)STARTER\s*\|')
+def is_starter(n):
+    return any(isinstance(v,str) and (ST_START.search(v) or ST_PIPE.search(v)) for v in n.values())
 rows, seen = [], set()
 for f in sys.argv[1:]:
     t = open(f).read(); d = json.loads(t[t.index('{"results"'):t.rindex('}')+1])
@@ -35,6 +40,7 @@ for f in sys.argv[1:]:
         n = {k: plain(r.get(k)) for k in KEYS}
         n['id'] = rid; n['url'] = 'https://app.notion.com/' + h
         n['createdTime'] = r.get('createdTime') or (old.get(rid) or {}).get('createdTime')
+        n['starter'] = is_starter(n)
         rows.append(n)
 json.dump({'results': rows}, open(OUT, 'w'), ensure_ascii=False)
-print(f'{len(rows)} rijen naar {OUT}')
+print(f'{len(rows)} rijen naar {OUT} ({sum(1 for r in rows if r.get("starter"))} starters)')
