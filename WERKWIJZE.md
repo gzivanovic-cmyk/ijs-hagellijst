@@ -149,3 +149,6 @@ De knoppen **Prioriteit wijzigen** en **Uit lijst halen** op de site slaan direc
 - **Secrets (alleen pad):** `/home/box/ijs-worker-secrets/` (cloudflare_account_id, cloudflare_api_token, notion_ijs_token = integratie 'IJS Site-knoppen' met alleen lezen + bijwerken op deze database, routine_webhook_secret, access_code, access_hash). Nooit in git, site of logs.
 - **Na opslaan:** de Worker roept de webhook van de routine **'IJS Hagellijst snelle sync na sitewijziging'** aan (var `WEBHOOK_ENABLED=true`), die de site binnen enkele minuten synchroniseert. Tot die sync ziet Achmed zijn wijziging via een lokale overlay op het eigen apparaat.
 - **Testrij:** 'TEST Site-knoppen (niet gebruiken)' is gebruikt voor tests en daarna weggehaald. De site toont zo'n rij alleen met `?testrow=1`.
+
+## Opwaardering B naar A door IJS Signalen (vaste regel sinds 7-12-2026, Goran)
+Elke signaalronde worden ook de B-kantoren gecontroleerd. Bij een nieuwe, aantoonbare aanleiding met bron-URL (uitfasering MLE, NUMBERS-contract, fusie/overname, nieuwe vestiging of partner, vacature voor automatisering/software) zet IJS Signalen Prioriteit op A en voegt in 'Resultaat notitie' toe: 'datum - opgewaardeerd door IJS Signalen - aanleiding - bron-URL'. Geen bron = geen opwaardering; geen andere velden wijzigen. Daarna controleert IJS Verifier de opwaardering en synct IJS Webbeheer.
